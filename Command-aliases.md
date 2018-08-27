@@ -17,9 +17,15 @@ Fields in the command alias editor:
     - **Text** - the command to run
 
 **The variable system** lets you use information known by the client about the message context or the arguments passed to the command. You can access simple variables by using the following syntax: `${var-name}`. All arguments passed to the command will be available as variables (if the argument was optional and no value was given, the value will be an empty string). Additionally, the following variables are defined:
-- `channel` - the current channel in which the user is in
+- `channel` - the current channel in which the user is in, this can also be a nick if the user is in a private conversation
 - `nick` - the current nick of the user
 - `args` - a list of the arguments
 - `ctcp_delim` - the CTCP escape character (\001)
 
 For list arguments (`args` and user arguments suffixed with `...`), it is additionally possible to use python-style array accessors, eg. `args[2]` for the third element (indexes start from zero), `args[1:2]` for second and third element, `args[1:]` for all arguments except for the first one, `args[:2]` for the first three elements.
+
+### Examples
+All the default commands in the client are defined using the above options. You can preview any default command in the client by tapping on it on the command aliases screen.
+
+- `/me` - Name: `me`, Syntax: `[message...]`, Type: Message, Channel: `${channel}` (check the default defined variables above), Text: `${ctcp_delim}ACTION ${message}${ctcp_delim}`
+- A simple NickServ alias - Name: `ns`, Syntax: `<message...>`, Type: Message, Channel: `NickServ`, Text: `${message}`

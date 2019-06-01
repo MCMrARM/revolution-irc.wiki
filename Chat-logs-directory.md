@@ -1,0 +1,1 @@
+The chat logs are stored at `/storage/emulated/0/Android/data/io.mrarm.irc/files/chat-logs` in sqlite database format.
